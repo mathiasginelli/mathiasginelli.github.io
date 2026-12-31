@@ -1,0 +1,32 @@
+{
+const $=i=>document.getElementById(i),lb=$('lb'),lm=$('lm');
+const closeLang=()=>{lm.hidden=true;lb.setAttribute('aria-expanded','false')};
+if(lb){lb.onclick=e=>{e.stopPropagation();lm.hidden=!lm.hidden;lb.setAttribute('aria-expanded',String(!lm.hidden))};
+document.addEventListener('click',closeLang);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lm.hidden){closeLang();lb.focus()}})}
+
+// Gallery viewer
+const dlg=$('dlg'),links=[...document.querySelectorAll('a[data-full]')];
+if(dlg&&dlg.showModal){let ix=0,tx=0;
+const show=()=>{const a=links[ix],t=a.querySelector('img').alt;$('big').src=a.href;$('big').alt=t;$('cap').textContent=t+' ('+(ix+1)+'/'+links.length+')'};
+const step=d=>{ix=(ix+d+links.length)%links.length;show()};
+links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();ix=i;show();dlg.showModal()}));
+$('cl').onclick=()=>dlg.close();$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+dlg.addEventListener('close',()=>links[ix].focus());
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.className==='lb')dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+dlg.addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX},{passive:true});
+dlg.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1)})}
+
+// Contact form (Web3Forms, same request as the previous site)
+const f=document.querySelector('.cf');
+if(f){const t0=Date.now(),s=f.querySelector('.st'),M=JSON.parse(f.dataset.ms),b=f.querySelector('.send');
+if(location.hash==='#agency')$('f-type').value='Agency / Editorial Assignment';
+const say=(c,t)=>{s.className='st '+c;s.textContent=t};
+f.addEventListener('submit',async e=>{e.preventDefault();
+if(f.elements.botcheck.checked||Date.now()-t0<3000)return;
+if(!f.checkValidity()){f.reportValidity();say('err',M.invalid);return}
+b.disabled=true;say('',M.sending);
+try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+const j=await r.json();if(!j.success)throw 0;f.reset();say('ok',M.ok)}catch{say('err',M.err)}
+b.disabled=false})}
+}
