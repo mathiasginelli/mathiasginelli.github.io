@@ -21,7 +21,7 @@ dlg.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Ma
 const f=document.querySelector('.cf');
 if(f){const t0=Date.now(),s=f.querySelector('.st'),M=JSON.parse(f.dataset.ms),b=f.querySelector('.send');
 if(location.hash==='#agency')$('f-type').value='Agency / Editorial Assignment';
-const ty=$('f-type'),mf=$('f-match'),tog=()=>{const on=ty.value==='Football Match Coverage';mf.hidden=!on;mf.disabled=!on};
+const ty=$('f-type'),mf=$('f-match'),ms=$('f-msg'),ml=$('f-ml'),req=ml.textContent,tog=()=>{const on=ty.value==='Football Match Coverage';mf.hidden=!on;mf.disabled=!on;$('f-teams').required=on;ms.required=!on;ms.minLength=on?0:10;ml.textContent=on?ml.dataset.o:req};
 ty.addEventListener('change',tog);tog();
 const say=(c,t)=>{s.className='st '+c;s.textContent=t};
 f.addEventListener('submit',async e=>{e.preventDefault();
