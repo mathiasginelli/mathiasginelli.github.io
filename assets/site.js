@@ -21,13 +21,15 @@ dlg.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Ma
 const f=document.querySelector('.cf');
 if(f){const t0=Date.now(),s=f.querySelector('.st'),M=JSON.parse(f.dataset.ms),b=f.querySelector('.send');
 if(location.hash==='#agency')$('f-type').value='Agency / Editorial Assignment';
+const ty=$('f-type'),mf=$('f-match'),tog=()=>{const on=ty.value==='Football Match Coverage';mf.hidden=!on;mf.disabled=!on};
+ty.addEventListener('change',tog);tog();
 const say=(c,t)=>{s.className='st '+c;s.textContent=t};
 f.addEventListener('submit',async e=>{e.preventDefault();
 if(f.elements._honeypot.checked||Date.now()-t0<3000)return;
 if(!f.checkValidity()){f.reportValidity();say('err',M.invalid);return}
 b.disabled=true;say('',M.sending);
-const body={};for(const[k,v]of new FormData(f))if(k.startsWith('_email.'))(body._email??={})[k.slice(7)]=v;else body[k]=v;
+const body={};for(const[k,v]of new FormData(f))if(k.startsWith('_email.'))(body._email??={})[k.slice(7)]=v;else if(v!=='')body[k]=v;
 try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
-if(!r.ok)throw 0;f.reset();say('ok',M.ok)}catch{say('err',M.err)}
+if(!r.ok)throw 0;f.reset();tog();say('ok',M.ok)}catch{say('err',M.err)}
 b.disabled=false})}
 }
