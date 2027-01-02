@@ -17,16 +17,17 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='A
 dlg.addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX},{passive:true});
 dlg.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1)})}
 
-// Contact form (Web3Forms, same request as the previous site)
+// Contact form (Formspark)
 const f=document.querySelector('.cf');
 if(f){const t0=Date.now(),s=f.querySelector('.st'),M=JSON.parse(f.dataset.ms),b=f.querySelector('.send');
 if(location.hash==='#agency')$('f-type').value='Agency / Editorial Assignment';
 const say=(c,t)=>{s.className='st '+c;s.textContent=t};
 f.addEventListener('submit',async e=>{e.preventDefault();
-if(f.elements.botcheck.checked||Date.now()-t0<3000)return;
+if(f.elements._honeypot.checked||Date.now()-t0<3000)return;
 if(!f.checkValidity()){f.reportValidity();say('err',M.invalid);return}
 b.disabled=true;say('',M.sending);
-try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
-const j=await r.json();if(!j.success)throw 0;f.reset();say('ok',M.ok)}catch{say('err',M.err)}
+const body={};for(const[k,v]of new FormData(f))if(k.startsWith('_email.'))(body._email??={})[k.slice(7)]=v;else body[k]=v;
+try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+if(!r.ok)throw 0;f.reset();say('ok',M.ok)}catch{say('err',M.err)}
 b.disabled=false})}
 }
