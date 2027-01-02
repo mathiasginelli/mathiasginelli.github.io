@@ -60,3 +60,4 @@ figcaption{font-size:16px;line-height:1.4;margin-top:10px}figcaption span{displa
 @media(min-width:761px){.sq.n5{grid-template-columns:repeat(6,1fr)}.n5 figure{grid-column:span 2}.n5 figure:nth-child(-n+2){grid-column:span 3}.sq.n4{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:761px) and (max-width:980px){.sq.n4{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:761px){.sq.n10{grid-template-columns:repeat(6,1fr)}.n10 figure{grid-column:span 2}.n10 figure:nth-child(-n+4){grid-column:span 3}}
+.gl{font-size:22px;letter-spacing:.05em;margin-top:34px}.gl+.facts{margin-top:12px}.ag dl+p{margin-top:28px}
